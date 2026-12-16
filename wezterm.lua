@@ -38,7 +38,7 @@ config.font = wezterm.font_with_fallback({
   is_macos and "PingFang SC" or "Microsoft YaHei UI",
 })
 
-config.font_size = is_macos and 14.0 or 12.5
+config.font_size = is_macos and 15.0 or 12.5
 config.line_height = 1.08
 config.cell_width = 1.0
 

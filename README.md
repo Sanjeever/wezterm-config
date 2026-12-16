@@ -7,7 +7,7 @@ My [WezTerm](https://wezterm.org/) setup for Windows and macOS lives in one file
 | Platform | Startup command | Font size | Window buttons |
 | --- | --- | --- | --- |
 | Windows | PowerShell 7 with `-NoLogo` | 12.5 pt | Right |
-| macOS | `/bin/zsh -l` | 14 pt | Left, native |
+| macOS | `/bin/zsh -l` | 15 pt | Left, native |
 
 ## Install
 

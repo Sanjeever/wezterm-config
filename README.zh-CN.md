@@ -7,7 +7,7 @@
 | 平台 | 启动命令 | 字号 | 窗口按钮 |
 | --- | --- | --- | --- |
 | Windows | PowerShell 7，带 `-NoLogo` 参数 | 12.5 pt | 右侧 |
-| macOS | `/bin/zsh -l` | 14 pt | 左侧原生按钮 |
+| macOS | `/bin/zsh -l` | 15 pt | 左侧原生按钮 |
 
 ## 安装
 
