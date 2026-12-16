@@ -198,8 +198,12 @@ end)
 -- Unified Windows/macOS key bindings
 -- =========================================================
 
--- Windows 上 WezTerm 可能把 Codex 启动的 MCP 子进程识别为前台进程。
 local function in_codex(pane)
+  if is_macos then
+    return basename(pane:get_foreground_process_name()) == "codex"
+  end
+
+  -- Windows 上 WezTerm 可能把 Codex 启动的 MCP 子进程识别为前台进程。
   local process = pane:get_foreground_process_info()
   while process do
     if process.name:lower() == "codex.exe" then
@@ -214,11 +218,32 @@ local function in_codex(pane)
 end
 
 local function codex_key(sequence, fallback)
-  if not is_windows then
-    return fallback
-  end
   return wezterm.action_callback(function(window, pane)
     local action = in_codex(pane) and act.SendString(sequence) or fallback
+    window:perform_action(action, pane)
+  end)
+end
+
+local paste = act.PasteFrom("Clipboard")
+if is_windows then
+  paste = codex_key("\x16", paste)
+elseif is_macos then
+  paste = wezterm.action_callback(function(window, pane)
+    local action = act.PasteFrom("Clipboard")
+    if in_codex(pane) then
+      -- macOS 上 Codex 用 Ctrl+V 读取图片，文本仍由终端粘贴。
+      local ok, kind, err = wezterm.run_child_process({
+        "/usr/bin/osascript", "-l", "JavaScript", "-e", [[
+          ObjC.import("AppKit")
+          $.NSPasteboard.generalPasteboard.availableTypeFromArray($.NSImage.imageTypes).js ? "image" : "text"
+        ]],
+      })
+      if not ok then
+        wezterm.log_error(err)
+      elseif kind:match("^image") then
+        action = act.SendString("\x16")
+      end
+    end
     window:perform_action(action, pane)
   end)
 end
@@ -233,8 +258,7 @@ config.keys = {
   {
     key = "v",
     mods = "CTRL|SHIFT",
-    -- 让 Codex 通过 Ctrl+V 直接读取剪贴板中的文本或图片。
-    action = codex_key("\x16", act.PasteFrom("Clipboard")),
+    action = paste,
   },
 
   -- Tabs and windows
@@ -401,6 +425,13 @@ if is_windows then
     key = "j",
     mods = "CTRL",
     action = codex_key(ctrl_j, act.SendKey({ key = "j", mods = "CTRL" })),
+  })
+elseif is_macos then
+  table.insert(config.keys, { key = "v", mods = "CMD", action = paste })
+  table.insert(config.keys, {
+    key = "Enter",
+    mods = "SHIFT",
+    action = codex_key("\n", act.SendKey({ key = "Enter", mods = "SHIFT" })),
   })
 end
 

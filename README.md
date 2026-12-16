@@ -36,7 +36,11 @@ These bindings use Control on both platforms. On macOS, use Option for Alt.
 | `Ctrl+Shift+F` / `Ctrl+Shift+P` | Search scrollback / open the command palette |
 | `Ctrl+Shift+C` / `Ctrl+Shift+V` | Copy / paste |
 
-On Windows, when WezTerm detects Codex, it forwards `Ctrl+Shift+V` as `Ctrl+V` so Codex can read text or images from the clipboard. It also sends `Ctrl+J` as Win32 key events.
+### Codex CLI
+
+On macOS, when the foreground process is `codex`, press `Shift+Enter` or `Ctrl+J` to insert a newline. Both `Cmd+V` and `Ctrl+Shift+V` paste text or images. WezTerm uses the system `osascript` tool to check clipboard formats. For images it sends `Ctrl+V` to Codex. For text it uses normal terminal paste, preserving line breaks.
+
+On Windows, WezTerm forwards `Ctrl+Shift+V` as `Ctrl+V` so Codex can read text or images from the clipboard. It sends `Ctrl+J` as Win32 key events.
 
 ## Update
 

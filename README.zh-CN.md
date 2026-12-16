@@ -36,7 +36,11 @@ git clone https://github.com/Sanjeever/wezterm-config.git "$HOME/.config/wezterm
 | `Ctrl+Shift+F` / `Ctrl+Shift+P` | 搜索终端历史输出 / 打开命令面板 |
 | `Ctrl+Shift+C` / `Ctrl+Shift+V` | 复制 / 粘贴 |
 
-在 Windows 上，WezTerm 检测到 Codex 后，会将 `Ctrl+Shift+V` 转发为 `Ctrl+V`，让 Codex 直接读取剪贴板中的文本或图片。此时 `Ctrl+J` 也会通过 Win32 按键事件发送。
+### Codex CLI
+
+在 macOS 上，当前台进程为 `codex` 时，按 `Shift+Enter` 或 `Ctrl+J` 换行。`Cmd+V` 和 `Ctrl+Shift+V` 都能粘贴文本或图片。WezTerm 通过系统自带的 `osascript` 检查剪贴板格式。遇到图片时，向 Codex 发送 `Ctrl+V`。文本由终端正常粘贴，保留换行。
+
+在 Windows 上，WezTerm 将 `Ctrl+Shift+V` 转发为 `Ctrl+V`，让 Codex 直接读取剪贴板中的文本或图片。`Ctrl+J` 通过 Win32 按键事件发送。
 
 ## 更新
 
