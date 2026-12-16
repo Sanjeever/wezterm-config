@@ -19,7 +19,7 @@
 git clone https://github.com/Sanjeever/wezterm-config.git "$HOME/.config/wezterm"
 ```
 
-配置首选 Cascadia Mono，备用字体为 Microsoft YaHei UI。在 macOS 上，建议安装 Cascadia Mono，并将 `config.font` 中的 `Microsoft YaHei UI` 换成 `PingFang SC` 来显示中文。
+请安装 Cascadia Mono 用于显示英文。中文在 macOS 上使用苹方简体（PingFang SC），在 Windows 上使用 Microsoft YaHei UI。macOS 缺少 Cascadia Mono 时，可运行 `brew install --cask font-cascadia-mono` 安装。运行 `wezterm ls-fonts --text "A中"` 可检查实际使用的字体。
 
 ## 常用快捷键
 

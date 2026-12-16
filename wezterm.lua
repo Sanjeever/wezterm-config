@@ -35,7 +35,7 @@ config.webgpu_power_preference = "HighPerformance"
 
 config.font = wezterm.font_with_fallback({
   { family = "Cascadia Mono", weight = "Regular" },
-  "Microsoft YaHei UI",
+  is_macos and "PingFang SC" or "Microsoft YaHei UI",
 })
 
 config.font_size = is_macos and 14.0 or 12.5
