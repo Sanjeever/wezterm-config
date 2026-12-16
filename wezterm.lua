@@ -34,7 +34,11 @@ config.front_end = "WebGpu"
 config.webgpu_power_preference = "HighPerformance"
 
 config.font = wezterm.font_with_fallback({
-  { family = "Cascadia Mono", weight = "Regular" },
+  {
+    family = "Cascadia Code",
+    weight = "Regular",
+    harfbuzz_features = { "calt=1", "liga=1" },
+  },
   is_macos and "PingFang SC" or "Microsoft YaHei UI",
 })
 

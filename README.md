@@ -19,7 +19,7 @@ If `~/.config/wezterm` already contains files, move the directory aside before c
 git clone https://github.com/Sanjeever/wezterm-config.git "$HOME/.config/wezterm"
 ```
 
-Install Cascadia Mono for Latin text. WezTerm uses PingFang SC for Chinese on macOS and Microsoft YaHei UI on Windows. On macOS, run `brew install --cask font-cascadia-mono` if the font is missing. Check the selected fonts with `wezterm ls-fonts --text "A中"`.
+Install [Cascadia Code](https://github.com/microsoft/cascadia-code/releases) for programming ligatures. On macOS, run `brew install --cask font-cascadia-code`. Chinese text uses PingFang SC on macOS and Microsoft YaHei UI on Windows. Check the fonts and ligatures with `wezterm ls-fonts --text "A中 -> != =>"`.
 
 ## Shortcuts
 

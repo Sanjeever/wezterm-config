@@ -19,7 +19,7 @@
 git clone https://github.com/Sanjeever/wezterm-config.git "$HOME/.config/wezterm"
 ```
 
-请安装 Cascadia Mono 用于显示英文。中文在 macOS 上使用苹方简体（PingFang SC），在 Windows 上使用 Microsoft YaHei UI。macOS 缺少 Cascadia Mono 时，可运行 `brew install --cask font-cascadia-mono` 安装。运行 `wezterm ls-fonts --text "A中"` 可检查实际使用的字体。
+请安装支持编程连字的 [Cascadia Code](https://github.com/microsoft/cascadia-code/releases)。macOS 上可运行 `brew install --cask font-cascadia-code` 安装。中文在 macOS 上使用苹方简体（PingFang SC），在 Windows 上使用 Microsoft YaHei UI。运行 `wezterm ls-fonts --text "A中 -> != =>"` 可检查字体和连字效果。
 
 ## 常用快捷键
 
